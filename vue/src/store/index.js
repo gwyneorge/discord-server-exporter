@@ -3,7 +3,7 @@ import {createStore} from "vuex"
 const store = createStore({
     state:{
         user:{
-            data:{name:'nigga', title:'supa nigga'},
+            data:{name:'George', surname:'Thomidis'},
             token:null
         }
     },
