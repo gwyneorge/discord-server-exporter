@@ -1,23 +1,40 @@
-<template>
-  <div class="sidebar">
-    aaaaaaa
-  </div>
-</template>
-
 <script setup>
-// vue/src/components/sidebar/state.js
-import {colapsed, toggleSidebar, sidebarWIdth} from './state'
-// import { ref } from 'vue'
+import { computed } from 'vue'
+import { useStore } from 'vuex'
+import SidebarLink from './SidebarLinks.vue'
 
+const store = useStore()
+
+const sidebarWidth = computed(() => store.getters.sidebarWidth)
+const collapsed = computed(() => store.state.sidebar.collapsed)
+
+const toggleSidebar = () => {
+  store.commit('toggleSidebar')
+}
 </script>
 
-<style>
-:root{
-  --sidebar-bg-color:#2f855a;
-  --sidebar-item-hover:#38a169;
-  --sidebar-item-active: #276749;
-}
-</style>
+<template>
+  <div :style="{ width: sidebarWidth }" class="sidebar">
+    <h1>
+      <span v-if="!collapsed" style="color: rgba(11, 229, 91, 0.879);">Routes</span>
+      <span v-else> <img src="../../assets/gwyn_icon.png" alt="icon" /></span>
+    </h1>
+
+    <SidebarLink to="/" icon="fas fa-home">Home</SidebarLink>
+    <SidebarLink to="/dashboard" icon="fas fa-columns">Dashboard</SidebarLink>
+    <SidebarLink to="/analytics" icon="fas fa-chart-bar">Analytics</SidebarLink>
+    <SidebarLink to="/friends" icon="fas fa-users">Friends</SidebarLink>
+    <SidebarLink to="/image" icon="fas fa-image">Images</SidebarLink>
+    
+    <span 
+      class="collapse-icon"
+      :class="{'rotate-180': !collapsed}"
+      @click="toggleSidebar"
+    >
+      <i class="fa-solid fa-angles-right"></i>
+    </span>
+  </div>
+</template>
 
 <style scoped>
 
@@ -37,6 +54,21 @@ import {colapsed, toggleSidebar, sidebarWIdth} from './state'
 
   display: flex;
   flex-direction: column;
+}
+
+.collapse-icon{
+  position: absolute;
+  bottom: 0;
+  padding: 0.75em;
+
+  color: rgba(127, 20, 20, 0.7);
+
+  transition: 0.2s linear;
+}
+
+.rotate-180{
+  transform: rotate(180deg);
+  transition: 0.2s linear;
 }
 
 </style>

@@ -3,12 +3,18 @@ import testVueComponent from '../components/testVueComponent.vue'
 import Dashboard from '../views/Dashboard.vue'
 
 const routes = [
+// to do add hereee default route so vue stfu
+    // {
+    //     path: '/',
+    //     name: '',
+    //     component: 
+    // },
     {
         path: '/testVueComponent',
         name: 'testVueComponent',
         component: testVueComponent
     },
-    // maybe remove this?
+    // to do add hereee maybe remove this?
     {
         path: '/Dashboard',
         name: 'Dashboard',

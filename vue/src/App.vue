@@ -1,27 +1,38 @@
 <script setup>
-import HelloWorld from './components/HelloWorld.vue'
-import testVueComponent from './components/testVueComponent.vue'
-import { useStore } from 'vuex'
-import { computed } from 'vue'
-import Sidebar from './components/sidebar/Sidebar.vue';
+  import HelloWorld from './components/HelloWorld.vue'
+  import testVueComponent from './components/testVueComponent.vue'
+  import { useStore } from 'vuex'
+  import { computed } from 'vue'
+  // import Sidebar from './components/sidebar/Sidebar.vue';
+  import sidebar from './components/sidebar/Sidebar.vue';
 
-const store = useStore()
-const user = computed(() => store.state.user) // Access the user state
-
-console.log('corrently on App.vue')
+  const store = useStore()
+  const user = computed(() => store.state.user) // Access the user state
+  const sidebarWidth = computed(() => store.getters.sidebarWidth)
+console.log('Sidebar Width:', sidebarWidth.value)
 </script>
 
 <template>
-<div class="dark-mode">
-<Sidebar/>
+<sidebar/>
+<!-- to do make this work -->
+  <!-- <div :style="{ 'margin-left': sidebarWidth }"> -->
+  <div :style="{ 'margin-left': '60px' }">
 
-</div>
+    <h1>AAAAA</h1>
+  </div>
 <router-view/>
 
 </template>
 
 
 <style>
+
+:root{
+  --sidebar-bg-color:#2f855a;
+  --sidebar-item-hover:#38a169;
+  --sidebar-item-active: #276749;
+}
+
 .logo {
   height: 6em;
   padding: 1.5em;
