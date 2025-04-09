@@ -3,7 +3,9 @@ import App from './App.vue'
 import store from './store'
 import router from './router'
 
-import '@fortawesome/free-solid-svg-icons'
+import '@fortawesome/fontawesome-free/css/all.css'
+// import '@fortawesome/free-solid-svg-icons'
+
 
 createApp(App)
     .use(store)
