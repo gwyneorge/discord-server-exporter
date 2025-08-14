@@ -31,11 +31,11 @@ let count = ref(0)
 .layout {
   display: flex;
   flex-direction: row;
-  column-gap: 3.8em;
+  column-gap: 3.8em;  /*3.8em = 60px in my screen (W:1919,H:917,D:2126.8~) hereee to do. Make a calc for em*/
 }
 
 .main-content {
-  padding-top: 1em;
+  padding-top: 1em;  /*hereee check styles*/
 }
 
 :root{
