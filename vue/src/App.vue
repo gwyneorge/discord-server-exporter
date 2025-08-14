@@ -1,31 +1,43 @@
 <script setup>
-  import HelloWorld from './components/HelloWorld.vue'
-  import testVueComponent from './components/testVueComponent.vue'
   import { useStore } from 'vuex'
-  import { computed } from 'vue'
-  // import Sidebar from './components/sidebar/Sidebar.vue';
+  import { computed,ref } from 'vue'
   import sidebar from './components/sidebar/Sidebar.vue';
 
   const store = useStore()
   const user = computed(() => store.state.user) // Access the user state
-  const sidebarWidth = computed(() => store.getters.sidebarWidth)
-console.log('Sidebar Width:', sidebarWidth.value)
+  const sidebarWidth = computed(() => store.getters.sidebarWidthMargin)
+
+let count = ref(0)
 </script>
 
 <template>
-<sidebar/>
-<!-- to do make this work -->
-  <!-- <div :style="{ 'margin-left': sidebarWidth }"> -->
-  <div :style="{ 'margin-left': '60px' }">
-
-    <h1>AAAAA</h1>
+  <div class="layout">
+  <div id="sidebar">
+    <sidebar/>
   </div>
-<router-view/>
+  <div id="main-content" class="main-content">
+    <button @click="count++">
+      Count is: {{ count }}
+    </button>
+    <router-view/>
+  </div>
+</div>
+
 
 </template>
 
 
 <style>
+
+.layout {
+  display: flex;
+  flex-direction: row;
+  column-gap: 4em;
+}
+
+.main-content {
+  padding-top: 1em;
+}
 
 :root{
   --sidebar-bg-color:#2f855a;
@@ -55,6 +67,6 @@ html, body {
   margin: 0;
   padding: 0;
   width: 100%;
-}
+ } 
 
 </style>

@@ -1,5 +1,4 @@
 import {createRouter, createWebHistory } from 'vue-router'
-import testVueComponent from '../components/testVueComponent.vue'
 import Dashboard from '../views/Dashboard.vue'
 
 const routes = [
@@ -9,11 +8,6 @@ const routes = [
     //     name: '',
     //     component: 
     // },
-    {
-        path: '/testVueComponent',
-        name: 'testVueComponent',
-        component: testVueComponent
-    },
     // to do add hereee maybe remove this?
     {
         path: '/Dashboard',

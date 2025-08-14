@@ -7,7 +7,7 @@ const SIDEBAR_WIDTH_COLLAPSED = 38
 const store = createStore({
   state: {
     user: {
-      data: { name: 'George', surname: 'Thomidis' },
+      data: { name: 'George', surname: 'Thomidis' }, //hereee is this used?
       token: null
     },
     sidebar: {
@@ -18,7 +18,7 @@ const store = createStore({
     sidebarWidth(state) {
       // to do maybe hereee make the getter better
       return `${state.sidebar.collapsed ? SIDEBAR_WIDTH_COLLAPSED : SIDEBAR_WIDTH}px`
-    }
+    },
   },
   mutations: {
     toggleSidebar(state) {
