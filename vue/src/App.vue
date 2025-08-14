@@ -4,8 +4,7 @@
   import sidebar from './components/sidebar/Sidebar.vue';
 
   const store = useStore()
-  const user = computed(() => store.state.user) // Access the user state
-  const sidebarWidth = computed(() => store.getters.sidebarWidthMargin)
+  const user = computed(() => store.state.user) 
 
 let count = ref(0)
 </script>
@@ -32,7 +31,7 @@ let count = ref(0)
 .layout {
   display: flex;
   flex-direction: row;
-  column-gap: 4em;
+  column-gap: 3.8em;
 }
 
 .main-content {
