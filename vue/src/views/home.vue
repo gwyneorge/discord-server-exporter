@@ -1,8 +1,8 @@
 <template>
-  <div class="lol">
+  <div style="text-align: center;">
     This is a home page
   </div>
-    <pre v-for="(lol, index) in lols" :key="index">{{ lol }}</pre>
+  <pre class="text-center font-bold text-green-500" v-for="(lol, index) in lols" :key="index">{{ lol }}</pre>
 
 
 </template>
@@ -18,8 +18,4 @@ console.log(lols)
 </script>
 
 <style scoped>
-.lol{
-    display: flex;
-    justify-content: center;
-}
 </style>

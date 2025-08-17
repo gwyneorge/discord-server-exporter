@@ -62,13 +62,8 @@ let count = ref(0)
 
 /*dark mode*/
 /* temporary */
-html, body {
-  background-color: #222; /* Dark background */
-  color: #fff; /* Light text */
-  min-height: 100vh;
-  margin: 0;
-  padding: 0;
-  width: 100%;
- } 
+/* html, body {
+
+ }  */
 
 </style>
