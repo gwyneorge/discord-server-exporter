@@ -30,13 +30,9 @@ let count = ref(0)
   flex-direction: row;
   column-gap: 3.1em; /*just over the closed width*/
   /*column-gap: 3.8em;*/  /*3.8em = 60px in my screen (W:1919,H:917,D:2126.8~) hereee to do. Make a calc for em*/
-  border-style: solid;
-  border-color: yellow;
 }
 
 .main-content {
-  border-style: solid;
-  border-color: yellow;
   flex-grow:2; /* to make the component take the space*/
   padding: 2em;
 }
