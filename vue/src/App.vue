@@ -15,9 +15,6 @@ let count = ref(0)
     <sidebar/>
   </div>
   <div id="main-content" class="main-content">
-    <button @click="count++">
-      Count is: {{ count }}
-    </button>
     <router-view/>
   </div>
 </div>
@@ -31,11 +28,17 @@ let count = ref(0)
 .layout {
   display: flex;
   flex-direction: row;
-  column-gap: 3.8em;  /*3.8em = 60px in my screen (W:1919,H:917,D:2126.8~) hereee to do. Make a calc for em*/
+  column-gap: 3.1em; /*just over the closed width*/
+  /*column-gap: 3.8em;*/  /*3.8em = 60px in my screen (W:1919,H:917,D:2126.8~) hereee to do. Make a calc for em*/
+  border-style: solid;
+  border-color: yellow;
 }
 
 .main-content {
-  padding-top: 1em;  /*hereee check styles*/
+  border-style: solid;
+  border-color: yellow;
+  flex-grow:2; /* to make the component take the space*/
+  padding: 2em;
 }
 
 :root{
@@ -58,7 +61,7 @@ let count = ref(0)
 }
 
 /*dark mode*/
-
+/* temporary */
 html, body {
   background-color: #222; /* Dark background */
   color: #fff; /* Light text */

@@ -15,10 +15,14 @@ const toggleSidebar = () => {
 
 <template>
   <div :style="{ width: sidebarWidth }" class="sidebar">
-    <h1>
-      <span v-if="!collapsed" style="color: rgba(11, 229, 91, 0.879);">Routes</span>
-      <span v-else> <img src="../../assets/gwyn_icon.png" alt="icon" /></span>
-    </h1>
+
+    <span v-if="!collapsed">
+      <h1 style="color: rgba(11, 229, 91, 0.879);">
+        Routes
+      </h1>
+    </span>
+    
+    <span v-else> <img src="../../assets/gwyn_icon.png" alt="icon" /></span>
 
     <SidebarLink to="/" icon="fas fa-home">Home</SidebarLink>
     <SidebarLink to="/dashboard" icon="fas fa-columns">Dashboard</SidebarLink>
