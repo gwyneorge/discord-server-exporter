@@ -2,7 +2,7 @@
   <div style="text-align: center;">
     This is a home page
   </div>
-  <pre class="text-center font-bold text-green-500" v-for="(lol, index) in lols" :key="index">{{ lol }}</pre>
+  <pre style="text-align: center;" v-for="(lol, index) in lols" :key="index">{{ lol }}</pre>
 
 
 </template>
