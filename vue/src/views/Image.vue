@@ -1,7 +1,9 @@
 <template>
-  <div>
-    
-  </div>
+    <div>
+        <h1>
+            Images
+        </h1>
+    </div>
 </template>
 
 <script setup>
