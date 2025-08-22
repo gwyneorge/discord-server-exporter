@@ -24,11 +24,13 @@ const toggleSidebar = () => {
     
     <span v-else> <img src="../../assets/gwyn_icon.png" alt="icon" /></span>
 
-    <SidebarLink to="/" icon="fas fa-home">Home</SidebarLink>
-    <SidebarLink to="/dashboard" icon="fas fa-columns">Dashboard</SidebarLink>
-    <SidebarLink to="/analytics" icon="fas fa-chart-bar">Analytics</SidebarLink>
-    <SidebarLink to="/friends" icon="fas fa-users">Friends</SidebarLink>
-    <SidebarLink to="/image" icon="fas fa-image">Images</SidebarLink>
+    <SidebarLink to="/" icon="fa-solid fa-home">Home</SidebarLink>
+    <SidebarLink to="/discord" icon="fa-brands fa-discord">Discord</SidebarLink>
+    <SidebarLink to="/finances" icon="fa-solid fa-coins">Finances</SidebarLink>
+    <SidebarLink to="/dashboard" icon="fa-solid fa-columns">Dashboard</SidebarLink>
+    <SidebarLink to="/analytics" icon="fa-solid fa-chart-bar">Analytics</SidebarLink>
+    <SidebarLink to="/friends" icon="fa-solid fa-users">Friends</SidebarLink>
+    <SidebarLink to="/image" icon="fa-solid fa-image">Images</SidebarLink>
     
     <span 
       class="collapse-icon"
