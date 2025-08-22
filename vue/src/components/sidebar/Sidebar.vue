@@ -1,17 +1,3 @@
-<script setup>
-import { computed } from 'vue'
-import { useStore } from 'vuex'
-import SidebarLink from './SidebarLinks.vue'
-
-const store = useStore()
-
-const sidebarWidth = computed(() => store.getters.sidebarWidth)
-const collapsed = computed(() => store.state.sidebar.collapsed)
-
-const toggleSidebar = () => {
-  store.commit('toggleSidebar')
-}
-</script>
 
 <template>
   <div :style="{ width: sidebarWidth }" class="sidebar">
@@ -41,6 +27,21 @@ const toggleSidebar = () => {
     </span>
   </div>
 </template>
+
+<script setup>
+import { computed } from 'vue'
+import { useStore } from 'vuex'
+import SidebarLink from './SidebarLinks.vue'
+
+const store = useStore()
+
+const sidebarWidth = computed(() => store.getters.sidebarWidth)
+const collapsed = computed(() => store.state.sidebar.collapsed)
+
+const toggleSidebar = () => {
+  store.commit('toggleSidebar')
+}
+</script>
 
 <style scoped>
 
