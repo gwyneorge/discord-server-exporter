@@ -1,7 +1,7 @@
 <template>
     <div>
         <h1>
-            Friends
+            Friends  WIP
         </h1>
     </div>
 </template>

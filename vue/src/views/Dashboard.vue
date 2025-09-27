@@ -1,5 +1,5 @@
 <template>
-   <h1>This is my dashboard</h1>
+   <h1>This is my dashboard  WIP</h1>
 </template>
 
 <script>

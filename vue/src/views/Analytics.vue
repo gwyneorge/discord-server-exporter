@@ -1,7 +1,7 @@
 <template>
     <div>
         <h1>
-            Analytics
+            Analytics WIP
         </h1>
     </div>
 </template>

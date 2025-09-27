@@ -1,7 +1,7 @@
 <template>
     <div>
         <h1>
-            Finances
+            Discord WIP
         </h1>
     </div>
 </template>

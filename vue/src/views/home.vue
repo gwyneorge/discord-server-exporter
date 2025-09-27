@@ -1,6 +1,6 @@
 <template>
   <div style="text-align: center;">
-    This is a home page
+    This is a home page  WIP
   </div>
   <pre style="text-align: center;" v-for="(lol, index) in lols" :key="index">{{ lol }}</pre>
 

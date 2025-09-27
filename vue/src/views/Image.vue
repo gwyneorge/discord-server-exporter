@@ -1,7 +1,7 @@
 <template>
     <div>
         <h1>
-            Images
+            Images  WIP
         </h1>
     </div>
 </template>
