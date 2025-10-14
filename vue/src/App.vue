@@ -28,13 +28,16 @@ let count = ref(0)
 .layout {
   display: flex;
   flex-direction: row;
-  column-gap: 3.1em; /*just over the closed width*/
+  gap: 3.1em; /*just over the closed width*/
+  min-height: 100vh;
   /*column-gap: 3.8em;*/  /*3.8em = 60px in my screen (W:1919,H:917,D:2126.8~) hereee to do. Make a calc for em*/
 }
 
 .main-content {
-  flex-grow:2; /* to make the component take the space*/
+  /* flex-grow:2;  to make the component take the space */
+  flex: 1;
   padding: 2em;
+  overflow-x: hidden;
 }
 
 :root{
