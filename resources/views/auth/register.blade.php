@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Register</title>
+    
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+
     <style>
         * {
             margin: 0;
@@ -14,7 +17,6 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(90deg, #3F51B5 0%, #E6EE9C 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
