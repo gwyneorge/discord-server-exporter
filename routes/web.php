@@ -6,6 +6,9 @@ use App\Http\Controllers\Auth\Register;
 use App\Http\Controllers\Auth\Login;
 use App\Http\Controllers\Auth\Logout;
 
+use Illuminate\Http\Request;
+
+
 Route::get('/', function () {
     return view('welcome');
 });
@@ -17,6 +20,18 @@ Route::view('/register', 'auth.register')
 
 Route::post('/register', Register::class)
     ->middleware('guest');
+
+Route::get('/token', function (Request $request) {
+    try {
+        $token = $request->session()->token();
+     
+        $token = csrf_token();
+    } catch (\Exception $th) {
+        throw $th;
+    }
+ 
+    return $token;
+});
 
 // Login routes
 Route::view('/login', 'auth.login')
