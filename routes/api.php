@@ -7,7 +7,4 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-
-
-
 Route::get('/huh', 'App\Http\Controllers\test');
