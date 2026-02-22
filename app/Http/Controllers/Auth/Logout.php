@@ -12,7 +12,6 @@ class Logout extends Controller
     {
         Auth::logout();
 
-        // Invalidate session
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

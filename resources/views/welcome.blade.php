@@ -50,7 +50,12 @@
         <div class="flex w-full items-center justify-center  transition-opacity opacity-100 duration-750 lg:grow starting:opacity-0">
             <main class="text-8xl justify-center  flex max-w-[335px] w-full flex-col-reverse lg:max-w-4xl">
                 @auth
-                    Hello, {{auth()->user()->name}}!
+                    @if (session('api_token'))
+                        <p style="word-break: break-all; font-size: 1rem;">
+                            Your API Token: <strong>{{ session('api_token') }}</strong>
+                        </p>
+                    @endif
+                    Hello, {{ auth()->user()->name }}!
                 @else
                     Please, log in!
                 @endauth

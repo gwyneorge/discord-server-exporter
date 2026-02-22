@@ -13,7 +13,6 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-// Registration routes
 Route::view('/register', 'auth.register')
     ->middleware('guest')
     ->name('register');
@@ -21,7 +20,6 @@ Route::view('/register', 'auth.register')
 Route::post('/register', Register::class)
     ->middleware('guest');
 
-// Login routes
 Route::view('/login', 'auth.login')
     ->middleware('guest')
     ->name('login');
@@ -29,7 +27,6 @@ Route::view('/login', 'auth.login')
 Route::post('/login', Login::class)
     ->middleware('guest');
  
-// Logout route
 Route::post('/logout', Logout::class)
     ->middleware('auth')
     ->name('logout');
