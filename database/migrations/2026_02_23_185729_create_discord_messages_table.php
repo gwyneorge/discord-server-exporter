@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('discord_messages', function (Blueprint $table) {
             $table->id();
-            $table->uuid('message_id');
+            $table->uuid('message_id')->unique();
             $table->foreignId('channel_id');
             $table->json('raw_message');
         });

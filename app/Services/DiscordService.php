@@ -2,19 +2,10 @@
 namespace App\Services;
 
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Storage;
 
 class DiscordService {
 
     private $_APIURL = 'https://discord.com/api/';
-
-    // 
-
-    // public function __construct(){
-    //     if (!Storage::disk('local')->exists("discord.token")) {
-    //         Storage::disk('local')->put("discord.token", "");
-    //     }
-    // }
 
     public function getNamedBom($vaultName, $bomDocumentId, $version, $folderId){
         return $this->doAction('GET', null, $vaultName.'/bom/'.$bomDocumentId.'/'.$version.'/'.$folderId.'/named');
