@@ -5,6 +5,7 @@ namespace App\Jobs;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Log;
 use App\Services\DiscordService;
 use App\Models\DiscordMessage;
 
@@ -38,6 +39,8 @@ class ProccessDiscordChannelMessages implements ShouldQueue
             }
 
             $discordMessage->save();
-        }
+            }
+            
+        Log::info('ProccessDiscordChannelMessages finished', ['channel_id' => $this->channelId]);
     }
 }

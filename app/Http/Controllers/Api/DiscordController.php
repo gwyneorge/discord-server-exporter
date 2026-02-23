@@ -47,7 +47,7 @@ class DiscordController
             }
         }
 
-        return 'Messages saved succesfully!';
+        return 'Job Que Started!';
         
     }
 }
