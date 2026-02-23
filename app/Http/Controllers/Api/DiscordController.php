@@ -3,34 +3,18 @@
 namespace App\Http\Controllers\Api;
 
 use Illuminate\Http\Request;
+use App\Services\DiscordService;
 
 class DiscordController
 {
-    public function index()
+    private $discordController;
+
+    public function __contruct(DiscordService $discordController)
     {
+        $this->discordController = $discordController;
     }
 
-    public function create()
-    {
-    }
-
-    public function store(Request $request)
-    {
-    }
-
-    public function show(string $id)
-    {
-    }
-
-    public function edit(string $id)
-    {
-    }
-
-    public function update(Request $request, string $id)
-    {
-    }
-
-    public function destroy(string $id)
+    public function main()
     {
     }
 }
