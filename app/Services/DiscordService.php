@@ -47,7 +47,7 @@ class DiscordService {
         if ($response->successful()) {
             return json_decode($response->body());
         } else {
-            $response->throw();
+            return $response->throw();
         }
     }    
 }

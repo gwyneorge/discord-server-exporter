@@ -16,6 +16,17 @@ class DiscordController
 
     public function main()
     {
-        return $this->discordController->request('GET',null,'v9/channels/1387318318871871558/messages');
+        try {
+            $messages = $this->discordController->request('GET',null,'v9/channels/1387318318871871558/messages');
+        } catch (\Throwable $th) {
+            abort(400,$th);
+        }
+
+        if(count($messages) == 0) abort(400,'empty');
+
+        foreach ($messages as $message) {
+            
+        }
+        
     }
 }
