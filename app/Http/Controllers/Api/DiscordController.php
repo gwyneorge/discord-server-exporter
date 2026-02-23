@@ -10,63 +10,52 @@ use App\Models\DiscordChannel;
 
 class DiscordController
 {
-    private $discordController;
+    private $discordService;
 
-    public function __construct(DiscordService $discordController)
+    public function __construct(DiscordService $discordService)
     {
-        $this->discordController = $discordController;
+        $this->discordService = $discordService;
     }
 
     public function main()
     {
-        //get server id from the url
-        $serverContents = $this->discordController->request('GET',null,'v10/guilds/1051573374167560202/channels');
+        $serverContents = $this->discordService->request('GET',null,'v10/guilds/1051573374167560202/channels');
 
         if(count($serverContents) == 0) abort(400,'empty');
 
-        $channels = [];
 
         foreach ($serverContents as $content) {
 
-            if($content->type != 4) array_push($channels,$content);
+            try {
 
-            $channelEntry = new DiscordChannel();
+                $channelEntry = new DiscordChannel();
 
-            if(isset($content->parent_id)) $channelEntry->parent_id = $content->parent_id;
-            $channelEntry->type = $content->type;
-            $channelEntry->channel_id = $content->id;
-            $channelEntry->name = $content->name;
-            $channelEntry->raw_channels = json_encode($content);
-            
-            $channelEntry->save();
+                if(isset($content->parent_id)) $channelEntry->parent_id = $content->parent_id;
+                $channelEntry->type = $content->type;
+                $channelEntry->channel_id = $content->id;
+                $channelEntry->name = $content->name;
+                $channelEntry->raw_channels = json_encode($content);
+                
+                $channelEntry->save();
 
-        }
+                //skips channel categories
+                if($content->type == 4) continue;
 
-        return $channels;
+                $messages = $this->discordService->request('GET',null,'v9/channels/'.$content->id.'/messages');
 
+                if(count($messages) == 0) continue;
 
-        try {
+                foreach ($messages as $message) {
+                    $discordMessage = new DiscordMessage();
+                    $discordMessage->message_id = $message->id;
+                    $discordMessage->channel_id = $message->channel_id;
+                    $discordMessage->raw_message = json_encode($message);
+                    $discordMessage->save();
+                }
 
-            $messages = $this->discordController->request('GET',null,'v9/channels/1387318318871871558/messages');
-
-            // Storage::disk('local')->put("discord.reuquest", json_encode($messages));
-
-            return $messages;
-
-            if(count($messages) == 0) abort(400,'empty');
-
-            // Storage::disk('local')->put("discord.reuquest", json_encode($messages));
-
-            foreach ($messages as $message) {
-                $discordMessage = new DiscordMessage();
-                $discordMessage->message_id = $message->id;
-                $discordMessage->channel_id = $message->channel_id;
-                $discordMessage->raw_message = json_encode($message);
-                $discordMessage->save();
+            } catch (\Throwable $th) {
+                abort(400,'[channel id]: '.$content->id.' [Line]: '.$th->getLine().' [Error]: '.$th->getMessage());
             }
-
-        } catch (\Throwable $th) {
-            abort(400,$th);
         }
 
         return 'Messages saved succesfully!';

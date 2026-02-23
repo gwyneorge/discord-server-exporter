@@ -7,11 +7,7 @@ class DiscordService {
 
     private $_APIURL = 'https://discord.com/api/';
 
-    public function getNamedBom($vaultName, $bomDocumentId, $version, $folderId){
-        return $this->doAction('GET', null, $vaultName.'/bom/'.$bomDocumentId.'/'.$version.'/'.$folderId.'/named');
-    }
-
-    public function request($method = null, $params = null, $url = null){
+    public function request($method, $params, $url){
 
         $req = Http::withHeaders([
             'Authorization' => env('DISCORD_TOKEN')
