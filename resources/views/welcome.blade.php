@@ -51,7 +51,7 @@
             <main class="text-8xl justify-center  flex max-w-[335px] w-full flex-col-reverse lg:max-w-4xl">
                 @auth
                     @if (session('api_token'))
-                        <p style="word-break: break-all; font-size: 1rem;">
+                        <p style="word-break: break-all; font-size: 1rem; margin:2em;">
                             Your API Token: <strong>{{ session('api_token') }}</strong>
                         </p>
                     @endif
