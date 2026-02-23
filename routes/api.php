@@ -7,4 +7,6 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-Route::get('/discord','App\Http\Controllers\Api\DiscordController@main')->middleware(['auth:sanctum']);
+Route::get('/discord','App\Http\Controllers\Api\DiscordController@main')
+// ->middleware(['auth:sanctum'])
+;
