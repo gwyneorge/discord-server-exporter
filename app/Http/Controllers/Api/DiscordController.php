@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use App\Services\DiscordService;
 use App\Models\DiscordMessage;
+use App\Models\DiscordChannel;
 
 class DiscordController
 {
@@ -20,15 +21,24 @@ class DiscordController
     {
         //get server id from the url
         $serverContents = $this->discordController->request('GET',null,'v10/guilds/1051573374167560202/channels');
-        return $serverContents;
+
         if(count($serverContents) == 0) abort(400,'empty');
 
         $channels = [];
 
         foreach ($serverContents as $content) {
-            if(in_array([2,4])) continue;
 
-            array_push($channels,$content);
+            if($content->type != 4) array_push($channels,$content);
+
+            $channelEntry = new DiscordChannel();
+
+            if(isset($content->parent_id)) $channelEntry->parent_id = $content->parent_id;
+            $channelEntry->type = $content->type;
+            $channelEntry->channel_id = $content->id;
+            $channelEntry->name = $content->name;
+            $channelEntry->raw_channels = json_encode($content);
+            
+            $channelEntry->save();
 
         }
 

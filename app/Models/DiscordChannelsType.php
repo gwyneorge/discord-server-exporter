@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class DiscordChannelsType extends Model
 {
-    /** @use HasFactory<\Database\Factories\DiscordChannelsTypeFactory> */
     use HasFactory;
+
+    public $timestamps = false;
 }
