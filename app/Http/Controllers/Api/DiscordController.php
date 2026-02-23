@@ -27,15 +27,15 @@ class DiscordController
 
             try {
 
-                $channelEntry = new DiscordChannel();
+                // $channelEntry = new DiscordChannel();
 
-                if(isset($content->parent_id)) $channelEntry->parent_id = $content->parent_id;
-                $channelEntry->type = $content->type;
-                $channelEntry->channel_id = $content->id;
-                $channelEntry->name = $content->name;
-                $channelEntry->raw_channels = json_encode($content);
+                // if(isset($content->parent_id)) $channelEntry->parent_id = $content->parent_id;
+                // $channelEntry->type = $content->type;
+                // $channelEntry->channel_id = $content->id;
+                // $channelEntry->name = $content->name;
+                // $channelEntry->raw_channels = json_encode($content);
                 
-                $channelEntry->save();
+                // $channelEntry->save();
 
                 //skips channel categories
                 if($content->type == 4) continue;

@@ -4,6 +4,7 @@ namespace App\Jobs;
 
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Support\Facades\Storage;
 use App\Services\DiscordService;
 use App\Models\DiscordMessage;
 
@@ -27,6 +28,15 @@ class ProccessDiscordChannelMessages implements ShouldQueue
             $discordMessage->message_id = $message->id;
             $discordMessage->channel_id = $message->channel_id;
             $discordMessage->raw_message = json_encode($message);
+
+            if (!empty($message->attachments)) {
+                foreach ($message->attachments as $attachment) {
+                    $extension = pathinfo($attachment->filename, PATHINFO_EXTENSION);
+                    $fileContents = file_get_contents($attachment->url);
+                    Storage::disk('local')->put('discord-images/' . $message->id . '.' . $extension, $fileContents);
+                }
+            }
+
             $discordMessage->save();
         }
     }
