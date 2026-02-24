@@ -18,7 +18,8 @@ class DiscordController
     }
 
     public function serverExport(Request $request){
-
+        //get the server id. I got it from the weburl.
+        // $serverId = '1051573374167560202';
         $request->validate([
             'serverId' => 'requirede|regex:/^\d+$/',
         ]);
@@ -26,7 +27,6 @@ class DiscordController
         $serverContents = $this->discordService->request('GET',null,'v10/guilds/'.strval($request->serverId).'/channels');
 
         if(count($serverContents) == 0) abort(400,'Server request turned empty');
-
 
         foreach ($serverContents as $content) {
 
