@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use Illuminate\Http\Request;
 use App\Services\DiscordService;
 use App\Models\DiscordChannel;
+use App\Models\DiscordMessage;
 use App\Jobs\ProccessDiscordChannelMessages;
 
 class DiscordController
@@ -16,14 +17,16 @@ class DiscordController
         $this->discordService = $discordService;
     }
 
-    public function main()
-    {
+    public function serverExport(Request $request){
         //get the server id. I got it from the weburl.
-        $serverId = '1051573374167560202';
-        $serverContents = $this->discordService->request('GET',null,'v10/guilds/'.$serverId.'/channels');
+        // $serverId = '1051573374167560202';
+        $request->validate([
+            'serverId' => 'requirede|regex:/^\d+$/',
+        ]);
 
-        if(count($serverContents) == 0) abort(400,'empty');
+        $serverContents = $this->discordService->request('GET',null,'v10/guilds/'.strval($request->serverId).'/channels');
 
+        if(count($serverContents) == 0) abort(400,'Server request turned empty');
 
         foreach ($serverContents as $content) {
 
@@ -51,5 +54,54 @@ class DiscordController
 
         return 'Job Que Started!';
         
+    }
+
+    public function index(Request $request): \Illuminate\Http\JsonResponse{
+
+        $request->validate([
+            'withRelations' => 'nullable|boolean',
+            'channelId' => 'nullable|regex:/^\d+$/',
+            'messageId' => 'nullable|regex:/^\d+$/',
+            'filters' => 'nullable|array',
+            'orderBy' => 'nullable|array',
+            'take' => 'nullable|integer|min:1|max:100',
+        ]);
+        
+        $request->channelId;
+        $request->parentId;
+        $request->messageId;
+        $request->filters;
+        $request->orderBy;
+        $request->take;
+
+        $messeges = DiscordMessage::query();
+
+        if($request->channelId) $messeges = $messeges->where('channel_id', $request->channelId);
+
+
+        if($request->messageId) $messeges = $messeges->where('messageId', $request->messageId);
+
+        if (!empty($filters)) {
+            $filters = json_decode($filters,true);
+            $messeges = $messeges->where(function ($query) use ($filters) {
+                foreach (array_keys($filters) as $filter) {
+                    $query->where($filter, 'like', '%'.$filters[$filter].'%');
+                }
+            });
+        }
+    
+        if (!empty($orderby)) {
+            $orderBy = json_decode($orderBy, true);
+            $messeges = $messeges->orderBy($orderBy['selector'], $orderBy['desc'] ? 'desc' : 'asc');
+        }
+
+        if($request->take){
+            $messeges = $messeges->paginate($request->take);
+        }else{
+            $messeges = $messeges->get();
+        }
+
+        return response()->json($messeges);
+
     }
 }
