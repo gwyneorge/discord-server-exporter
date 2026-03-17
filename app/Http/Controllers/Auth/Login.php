@@ -17,7 +17,7 @@ class Login extends Controller
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();        
-            $token = auth()->user()->createToken('api token')->plainTextToken;
+            $token =  null/*auth()->user()->createToken('api token')->plainTextToken*/;
             return redirect()->intended('/')->with('api_token', $token);
         }
 
