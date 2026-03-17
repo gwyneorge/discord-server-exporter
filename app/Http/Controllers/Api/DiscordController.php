@@ -56,7 +56,7 @@ class DiscordController
         
     }
 
-    public function index(Request $request): \Illuminate\Http\JsonResponse{
+    public function messegesIndex(Request $request): \Illuminate\Http\JsonResponse{
 
         $request->validate([
             'withRelations' => 'nullable|boolean',
@@ -66,13 +66,6 @@ class DiscordController
             'orderBy' => 'nullable|array',
             'take' => 'nullable|integer|min:1|max:100',
         ]);
-        
-        $request->channelId;
-        $request->parentId;
-        $request->messageId;
-        $request->filters;
-        $request->orderBy;
-        $request->take;
 
         $messeges = DiscordMessage::query();
 
@@ -102,6 +95,52 @@ class DiscordController
         }
 
         return response()->json($messeges);
+
+    }
+
+    public function channelsIndex(Request $request): \Illuminate\Http\JsonResponse{
+
+        $request->validate([
+            'withRelations' => 'nullable|boolean',
+            'channelId' => 'nullable|regex:/^\d+$/',
+            'parentId' => 'nullable|regex:/^\d+$/',
+            'withMessages' => 'nullable|boolean',
+            'filters' => 'nullable|array',
+            'orderBy' => 'nullable|array',
+            'take' => 'nullable|integer|min:1|max:100',
+        ]);
+        
+        $relationships = $request->withMessages ? ['messages', 'discordChannelsType'] : ['discordChannelsType'];
+
+        $channels = DiscordChannel::with($relationShips);
+
+        if($request->channelId) $channels = $channels->where('channel_id', $request->channelId);
+
+        if($request->parentId) $channels = $channels->where('parentId', $request->messageId);
+
+        //to do implement filter for relationship (LIKE THIS IS USED IN A GRID LOL)
+        if (!empty($filters)) {
+            $filters = json_decode($filters,true);
+            $channels = $channels->where(function ($query) use ($filters) {
+                foreach (array_keys($filters) as $filter) {
+                    $query->where($filter, 'like', '%'.$filters[$filter].'%');
+                }
+            });
+        }
+    
+        //to do implement order for relationship (LIKE THIS IS USED IN A GRID LOL)
+        if (!empty($orderby)) {
+            $orderBy = json_decode($orderBy, true);
+            $channels = $channels->orderBy($orderBy['selector'], $orderBy['desc'] ? 'desc' : 'asc');
+        }
+
+        if($request->take){
+            $channels = $channels->paginate($request->take);
+        }else{
+            $channels = $channels->get();
+        }
+
+        return response()->json($channels);
 
     }
 }
