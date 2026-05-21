@@ -26,4 +26,5 @@ boost.json
 GEMINI.md
 .agents/
 .gemini/
+.claude/
 CLAUDE.md
