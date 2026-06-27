@@ -1,30 +1,29 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Jobs;
 
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
-use App\Services\DiscordService;
+use App\Actions\DiscordAction;
 use App\Models\DiscordMessage;
 
-class ProccessDiscordChannelMessages implements ShouldQueue
+final readonly class ProccessDiscordChannelMessages implements ShouldQueue
 {
     use Queueable;
 
-    public function __construct(public readonly string $channelId)
+    public function __construct(public readonly string $channelId){}
+
+    public function handle(DiscordAction $discordAction): void
     {
-        //
-    }
+        $messages = $discordAction->handle('GET', null, 'v9/channels/' . $this->channelId . '/messages');
 
-    public function handle(DiscordService $discordService): void
-    {
-        $messages = $discordService->request('GET', null, 'v9/channels/' . $this->channelId . '/messages');
+        if (count($messages->data) == 0) return;
 
-        if (count($messages) == 0) return;
-
-        foreach ($messages as $message) {
+        foreach ($messages->data as $message) {
             $discordMessage = new DiscordMessage();
             $discordMessage->message_id = $message->id;
             $discordMessage->channel_id = $message->channel_id;

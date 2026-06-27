@@ -3,30 +3,27 @@
 namespace App\Http\Controllers\Api;
 
 use Illuminate\Http\Request;
-use App\Services\DiscordService;
+use Illuminate\Http\JsonResponse;
+use App\Actions\DiscordAction;
 use App\Models\DiscordChannel;
 use App\Models\DiscordMessage;
 use App\Jobs\ProccessDiscordChannelMessages;
 
 class DiscordController
 {
-    private $discordService;
+    public function __construct(
+        private DiscordAction $discordAction
+    ){}
 
-    public function __construct(DiscordService $discordService)
-    {
-        $this->discordService = $discordService;
-    }
-
-    public function serverExport(Request $request){
+    public function serverExport(Request $request): JsonResponse{
         //get the server id. I got it from the weburl.
-        // $serverId = '1051573374167560202';
         $request->validate([
             'serverId' => 'requirede|regex:/^\d+$/',
         ]);
 
-        $serverContents = $this->discordService->request('GET',null,'v10/guilds/'.strval($request->serverId).'/channels');
+        $serverContents = $this->discordAction->handle('GET',null,'v10/guilds/'.strval($request->serverId).'/channels');
 
-        if(count($serverContents) == 0) abort(400,'Server request turned empty');
+        if(count($serverContents->data) == 0) abort(400,'Server request turned empty');
 
         foreach ($serverContents as $content) {
 
@@ -52,11 +49,11 @@ class DiscordController
             }
         }
 
-        return 'Job Que Started!';
+        return response()->json('Job Que Started!');
         
     }
 
-    public function messegesIndex(Request $request): \Illuminate\Http\JsonResponse{
+    public function messegesIndex(Request $request): JsonResponse{
 
         $request->validate([
             'withRelations' => 'nullable|boolean',
@@ -83,8 +80,8 @@ class DiscordController
             });
         }
     
-        if (!empty($orderby)) {
-            $orderBy = json_decode($orderBy, true);
+        if ($request->has('orderBy')) {
+            $orderBy = json_decode($request->orderBy, true);
             $messeges = $messeges->orderBy($orderBy['selector'], $orderBy['desc'] ? 'desc' : 'asc');
         }
 
@@ -98,7 +95,7 @@ class DiscordController
 
     }
 
-    public function channelsIndex(Request $request): \Illuminate\Http\JsonResponse{
+    public function channelsIndex(Request $request): JsonResponse{
 
         $request->validate([
             'withRelations' => 'nullable|boolean',
@@ -110,7 +107,7 @@ class DiscordController
             'take' => 'nullable|integer|min:1|max:100',
         ]);
         
-        $relationships = $request->withMessages ? ['messages', 'discordChannelsType'] : ['discordChannelsType'];
+        $relationShips = $request->withMessages ? ['messages', 'discordChannelsType'] : ['discordChannelsType'];
 
         $channels = DiscordChannel::with($relationShips);
 
@@ -129,8 +126,8 @@ class DiscordController
         }
     
         //to do implement order for relationship (LIKE THIS IS USED IN A GRID LOL)
-        if (!empty($orderby)) {
-            $orderBy = json_decode($orderBy, true);
+        if ($request->has('orderBy')) {
+            $orderBy = json_decode($request->orderBy, true);
             $channels = $channels->orderBy($orderBy['selector'], $orderBy['desc'] ? 'desc' : 'asc');
         }
 
