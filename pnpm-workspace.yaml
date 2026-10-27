@@ -1,2 +1,4 @@
 minimumReleaseAgeExclude:
-  - vite@8.3.2
+  - vite@8.3.2 || 8.3.3
+  - shell-quote@1.11.0
+  - follow-redirects@1.16.1
