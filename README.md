@@ -1,19 +1,28 @@
-# What is nexus?
+# What is this
+Used to be a monolith to host personal services.
+Its only function now is the discord export api.
+Run it with laravel and export a discord server on a database.
 
-- Nexus started as the 50th attempt to make a blog.
-- Then became the back end for the 100th attempt to make a blog.
-- And now it has became the home for personal services.
+run the migrations 
+```
+php artisan migrate
+```
+laravel will automatically skip existing tables so you can use existing users.
+And call the endpoint with the bearer token you receive on login.
+Or change the route idc i am not your mom. I am talking to my self here.
+More bellow the endpoints
 
-To use clone the project and configure your database in .env
-Run the migrations.
-# Services
+# Endpoints
 
 | Method | Endpoint                  | required params |
 | ------ | ------------------------- | --------------- |
-| POST   | api/discord/server-export | serverId        |
+| POST   | api/discord/server-export | serverId        | 
 | GET    | api/discord/channels      |                 |
 | GET    | api/discord/messages      |                 |
 
+`api/discord/server-export` Starts a job and handles the export of a discord server. It saves the images in memory. Its saves the channels + the categories. And each message. It also saves the raw un-parsed response for everything
+
+`channels` + `messages` just return the exported messages to feel something..
 
 > basically use the `api/discord/server-export` to export a discord server
 >  Channels, messages
@@ -27,6 +36,6 @@ Run the migrations.
 
 - Does it save the images? Yes it saves the images in Laravel's storage directory
 
-- Does it have a pull service to know when the job que is finished? no implement it. Wait till its implement it. Or spam the db lol.
+- Does it have a pull service to know when the job is finished? no implement it. Or spam the queues.
 
-- Does it have fail catches. yes
+- Does it have fail catches? yes.
