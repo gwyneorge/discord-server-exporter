@@ -29,6 +29,8 @@ More bellow the endpoints
 >  You need to configure your DISCORD_TOKEN in .env
 >  Get it from an http call's headers in the network tab by opening discord on the web.
 >  That's how you will get the serverId for the params
+>  Added mongo support for raw messages. 
+>    To use it you need to configure the two `env variables` and install `composer install --ignore-platform-req=ext-mongodb`
 
 # Faq (yes i am talking to my self)
 

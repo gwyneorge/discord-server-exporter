@@ -31,6 +31,18 @@ return [
 
     'connections' => [
 
+        'mongodb' => [
+            'driver' => 'mongodb',
+            'dsn' => env('MONGO_URI'),
+            'database' => env('MONGO_DB'),
+            'options' => [
+                'w' => 'majority',
+            ],
+            'driver_options' => [
+                'serverApi' => 1,
+            ],
+        ],
+
         'sqlite' => [
             'driver' => 'sqlite',
             'url' => env('DB_URL'),
