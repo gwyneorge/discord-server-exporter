@@ -39,3 +39,7 @@ More bellow the endpoints
 - Does it have a pull service to know when the job is finished? no implement it. Or spam the queues.
 
 - Does it have fail catches? yes.
+
+- I do not remember what datatype serverId needed to be.
+
+- There is no catch for critical failure on the jobs like laravel fuse so careful. (or just `migrate:fresh` every time the internet falls lolololol)
